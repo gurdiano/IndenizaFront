@@ -1,0 +1,52 @@
+<div>
+    <div class="text-center">
+        <h1 class="h4 text-gray-900 custom-mb-4">Legal Service Fee</h1>
+    </div>
+    
+    <form class="user">
+        <div class="form-group custom-row-4">
+            <div class="custom-md-6">
+                <div><label class="h12 text-gray-900 custom-mt-0">Value</label></div>
+                <div class="mb-3 mb-sm-0">
+                    <input type="text" class="form-control form-control-user" id="exampleFirstName"
+                        placeholder="$">
+                </div>
+            </div>
+
+            <div class="custom-container-4 custom-i-0"></div>
+        </div>
+        
+        <div class="drag-area">
+            <div class="drag-area-content">
+                <div class="custom-icon-2">
+                    <div class="custom-i-1"></div>
+                </div>
+                <header>Drag and drop files here</header>
+                <span class="custom-text-0">OR</span>
+
+                <label for="file-input">
+                    <div class="custom-mb-3">
+                        <a class="btn btn-light btn-icon-split" id="btn-browse">
+                            <span class="icon text-gray-600">
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                            </span>
+                            <span class="text custom-text-2">Browse Files</span>
+                        </a>  
+                    </div>
+                </label>
+
+                <input type="file" id="file-input" multiple hidden>
+            </div>
+        </div>
+
+        <div class="element-style-0">
+            <div id="file-list">
+            </div>
+        </div>
+
+        <div class="form-group custom-row-2">
+            <a routerLink="/vehicle" class="btn btn-back btn-user custom-btn-block custom-mb-6">Back</a>
+            <a routerLink="" class="btn btn-primary btn-user custom-btn-block custom-mb-6">Next</a>
+        </div>
+    </form>  
+</div>

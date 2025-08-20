@@ -1,0 +1,178 @@
+<div>
+    <div class="text-center">
+        <h1 class="h4 text-gray-900 custom-mb-4">Client</h1>
+    </div>
+
+    <div>
+        <label class="h12 text-gray-900">Data</label>
+    </div>
+    
+    <form class="user" [formGroup]="clientDataForm" (ngSubmit)="onSubmit()">
+        <div class="form-group row">
+            <div class="col-sm-6 mb-3 mb-sm-0">
+                <input type="text" class="form-control form-control-user" id="cpf" 
+                placeholder="CPF (000.000.00-00)" formControlName="cpf" (input)="cpf()"
+                [ngClass]="{
+                    'vld-false custom-is-invalid' : clientDataForm.controls.cpf.invalid && !clientDataForm.controls.cpf.pristine,
+                    'vld-true custom-is-valid' : clientDataForm.controls.cpf.valid && !clientDataForm.controls.cpf.pristine
+                }">
+                <div *ngIf="clientDataForm.controls.cpf.valid" class="custom-valid-feedback" id="cpf_valid">
+                    This CPF is valid!
+                </div>
+                <div *ngIf="clientDataForm.controls.cpf.invalid && !clientDataForm.controls.cpf.pristine" class="custom-invalid-feedback" id="cpf_error">
+                    Please input a valid CPF! example: 000.000.000-00
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <input type="text" class="form-control form-control-user" id="rg" 
+                    placeholder="RG (00.000.000-0)" formControlName="rg" (input)="rg()"
+                    [ngClass]="{
+                        'vld-false custom-is-invalid' : clientDataForm.controls.rg.invalid && !clientDataForm.controls.rg.pristine,
+                        'vld-true custom-is-valid' : clientDataForm.controls.rg.valid && !clientDataForm.controls.rg.pristine
+                    }">
+                <div *ngIf="clientDataForm.controls.rg.valid" class="custom-valid-feedback" id="rg_valid">
+                    This RG is valid!
+                </div>
+                <div *ngIf="clientDataForm.controls.rg.invalid && !clientDataForm.controls.rg.pristine" class="custom-invalid-feedback" id="rg_error">
+                    Please input a valid RG! example: 00.000.000-0
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <input type="email" class="form-control form-control-user" 
+            formControlName="email" id="email" 
+            
+            [ngClass]="{
+                'vld-false custom-is-invalid': clientDataForm.controls.email.invalid && !clientDataForm.controls.email.pristine, 
+                'vld-true custom-is-valid': clientDataForm.controls.email.valid
+            }"
+
+            placeholder="Email Address">
+
+            <div *ngIf="clientDataForm.controls.email.valid" class="custom-valid-feedback" id="email_valid">
+                This email is valid!
+            </div>
+            <div *ngIf="clientDataForm.controls.email.invalid && !clientDataForm.controls.email.pristine" class="custom-invalid-feedback" id="email_error">
+                Please input a valid email! example: john123&#64;outlook.com
+            </div>
+        </div>
+        
+        <div class="form-group row">
+            <div class="col-sm-6 mb-3 mb-sm-0">
+                <input type="text" class="form-control form-control-user " id="first-name" formControlName="firstName"
+                    (input)="firstName()" (blur)="firstNameBlur()" 
+                    
+                    [ngClass]="{
+                        'vld-false custom-is-invalid': clientDataForm.controls.firstName.invalid && !clientDataForm.controls.firstName.pristine, 
+                        'vld-true custom-is-valid': clientDataForm.controls.firstName.valid
+                    }"
+
+                    placeholder="First Name">
+
+                <div *ngIf="clientDataForm.controls.firstName.valid" class="custom-valid-feedback" id="fname_valid">
+                    This name is valid!
+                </div>
+                <div  *ngIf="clientDataForm.controls.firstName.invalid && !clientDataForm.controls.firstName.pristine" class="custom-invalid-feedback" id="fname_error">
+                    Please input a valid name!
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <input type="text" class="form-control form-control-user " id="last-name" formControlName="lastName"
+                    (input)="lastName()" (blur)="lastNameblur()"
+
+                    [ngClass]="{
+                        'vld-false custom-is-invalid': clientDataForm.controls.lastName.invalid && !clientDataForm.controls.lastName.pristine, 
+                        'vld-true custom-is-valid': clientDataForm.controls.lastName.valid && !clientDataForm.controls.lastName.pristine
+                    }"
+
+                    placeholder="Last Name">
+                <div  *ngIf="clientDataForm.controls.lastName.valid && !clientDataForm.controls.lastName.pristine" class="custom-valid-feedback" id="lname_valid">
+                    This name is valid!
+                </div>
+                <div *ngIf="clientDataForm.controls.lastName.invalid && !clientDataForm.controls.lastName.pristine" class="custom-invalid-feedback" id="lname_error">
+                    Please input a valid name!
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-sm-6 mb-3 mb-sm-0">
+                <input type="text" class="form-control form-control-user " id="phone1" formControlName="mainPhone"
+
+                    [ngClass]="{   
+                        'vld-true custom-is-valid' : clientDataForm.controls.mainPhone.valid,
+                        'vld-false custom-is-invalid' : clientDataForm.controls.mainPhone.invalid && !clientDataForm.controls.mainPhone.pristine
+                    }"
+
+                    (input)="mainPhone($event)" placeholder="Main Phone">
+                <div *ngIf="clientDataForm.controls.mainPhone.valid" class="custom-valid-feedback" id="mphone_valid">
+                    This number is valid!
+                </div>
+                <div *ngIf="clientDataForm.controls.mainPhone.invalid && !clientDataForm.controls.mainPhone.pristine" class="custom-invalid-feedback" id="mphone_error">
+                    Please input a valid number! ex: (00) 0 0000-0000
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <input type="text" class="form-control form-control-user " id="phone2"
+                    (blur)="secondaryPhone()"
+
+                    [ngClass]="{
+                        'vld-true custom-is-valid' : clientDataForm.controls.secPhone.valid && !clientDataForm.controls.secPhone.pristine,
+                        'vld-false custom-is-invalid' : clientDataForm.controls.secPhone.invalid && !clientDataForm.controls.secPhone.pristine
+                    }"
+
+                    formControlName="secPhone" placeholder="Secondary Phone">
+                <div *ngIf="clientDataForm.controls.secPhone.valid && !clientDataForm.controls.secPhone.pristine" class="custom-valid-feedback" id="sphone_valid">
+                    Any number is accepted!
+                </div>
+                <div *ngIf="clientDataForm.controls.secPhone.invalid && !clientDataForm.controls.secPhone.pristine" class="custom-invalid-feedback" id="sphone_error">
+                    Please input a number!
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-sm-6 mb-3 mb-sm-0">
+                <input type="text" class="form-control form-control-user " id="birth" formControlName="birth"
+                    (input)="birth($event)"
+
+                    [ngClass]="{
+                        'vld-true custom-is-valid' : clientDataForm.controls.birth.valid,
+                        'vld-false custom-is-invalid' : clientDataForm.controls.birth.invalid && !clientDataForm.controls.birth.pristine
+                    }"
+
+                    placeholder="Birth (dd/mm/YYYY)" maxlength="10">
+                <div *ngIf="clientDataForm.controls.birth.valid" class="custom-valid-feedback" id="date_valid">
+                    This date is valid!
+                </div>
+                <div *ngIf= "clientDataForm.controls.birth.invalid && !clientDataForm.controls.birth.pristine" class="custom-invalid-feedback" id="date_error">
+                    Please input a valid date! ex: day/month/year
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+                <input type="text" class="form-control form-control-user" id="mothers-name" 
+                    formControlName="mothersName" (input)="mothersName()" (blur)="mothersNameBlur()"
+
+                    [ngClass]="{
+                        'vld-true custom-is-valid' : clientDataForm.controls.mothersName.valid && !clientDataForm.controls.mothersName.pristine,
+                        'vld-false custom-is-invalid' : clientDataForm.controls.mothersName.invalid && !clientDataForm.controls.mothersName.pristine
+                    }"
+
+                placeholder="Mother's Name">
+                <div *ngIf="clientDataForm.controls.mothersName.valid && !clientDataForm.controls.mothersName.pristine" class="custom-valid-feedback" id="mother_valid">
+                    This name is valid!
+                </div>
+                <div *ngIf="clientDataForm.controls.mothersName.invalid && !clientDataForm.controls.mothersName.pristine" class="custom-invalid-feedback" id="mother_error">
+                    Please input a mother's name!
+                </div>
+            </div>
+        </div>
+
+        <button 
+        [routerLink]="['/client-address']"
+        [disabled]="isDisabled()"
+         class="btn btn-primary btn-user btn-block custom-mb-6">Next</button>
+    </form>   
+</div>     
